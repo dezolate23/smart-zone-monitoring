@@ -1,0 +1,46 @@
+# Общие параметры для первого запуска. Локальные изменения вносите в config.yaml.
+video:
+  source: "data/videos/demo/demo_basic.mp4"
+  camera_id: 1
+  process_fps: 5
+detection:
+  model: "models/rtmdet_tiny_coco.onnx"
+tracking:
+  algorithm: bytetrack
+zones:
+  file: "config/zones.yaml"
+  method: bottom_center
+  dwell_threshold_seconds: 3
+recognition:
+  enabled: false
+  model: sface
+  strategy: best_frame
+  models:
+    sface:
+      path: "models/face_recognition_sface_2021dec.onnx"
+    arcface:
+      path: "models/w600k_r50.onnx"
+    mobilefacenet:
+      path: "models/w600k_mbf.onnx"
+    auraface:
+      path: "models/auraface/glintr100.onnx"
+    intel0095:
+      path: "models/intel/face-reidentification-retail-0095.xml"
+    dlib:
+      path: null
+storage:
+  database_url: "sqlite:///data/szm.db"
+  store_face_photos: false
+  encryption_key_env: "SZM_FERNET_KEY"
+output:
+  save_video: false
+  save_frames: false
+  save_json: false
+api:
+  host: "127.0.0.1"
+  port: 8000
+auth:
+  enabled: true
+  min_password_length: 12
+admin:
+  password_env: "SZM_ADMIN_PASSWORD"

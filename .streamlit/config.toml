@@ -1,0 +1,39 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "127.0.0.1"
+maxUploadSize = 4096   # МБ — длинные записи Hikvision Full HD
+headless = true
+
+# Оформление интерфейса: крупный чёрный шрифт без серых оттенков, синие акценты, тёмная боковая панель.
+[theme]
+base = "light"
+primaryColor = "#1E5BB8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5FA"
+textColor = "#000000"
+grayTextColor = "#000000"
+dataframeHeaderTextColor = "#000000"
+codeTextColor = "#000000"
+linkColor = "#1E5BB8"
+baseFontSize = 20                      # px; по умолчанию у Streamlit 16
+headingFontSizes = ["2.3rem", "1.65rem", "1.35rem"]
+headingFontWeights = [700, 650, 600]
+baseRadius = "0.6rem"
+borderColor = "#D3DCE8"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#E7EEF8"
+redColor = "#D93025"
+orangeColor = "#E8710A"
+yellowColor = "#C99A00"
+greenColor = "#188038"
+blueColor = "#1E5BB8"
+
+[theme.sidebar]
+backgroundColor = "#10294A"
+secondaryBackgroundColor = "#1A3A63"
+textColor = "#EEF3FA"
+primaryColor = "#8DB8FF"
+borderColor = "#2A4E7C"
+linkColor = "#BFD6FF"

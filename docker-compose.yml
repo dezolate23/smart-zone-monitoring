@@ -1,0 +1,39 @@
+name: smart-zone-monitoring
+
+x-common: &common
+  build: .
+  image: smart-zone-monitoring:latest
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - ./config:/app/config
+    - ./data:/app/data
+    - ./models:/app/models
+    - ./outputs:/app/outputs
+  restart: unless-stopped
+
+services:
+  # однократная загрузка весов в ./models (повторно ничего не качает)
+  models:
+    <<: *common
+    restart: "no"
+    # при отсутствии сети интерфейс всё равно запустится и покажет понятную ошибку загрузки модели
+    command: ["sh", "-c", "python scripts/download_models.py || echo 'WARNING: часть моделей не загружена'"]
+
+  ui:
+    <<: *common
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      models:
+        condition: service_completed_successfully
+
+  api:
+    <<: *common
+    command: ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      models:
+        condition: service_completed_successfully

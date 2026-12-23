@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <path d="M46 12 L84 80 H8 Z" fill="#F4B400" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="42" y="34" width="8" height="25" rx="3" fill="#10294A"/>
+  <circle cx="46" cy="69" r="5" fill="#10294A"/>
+  <text x="102" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">Контроль</text>
+  <text x="102" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="400" fill="#BFD6FF">опасных зон</text>
+</svg>
